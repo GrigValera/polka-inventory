@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#192632"><title>Полка — учёт запасов</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body>
+<header><div class="wrap header"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h22v18H5zm0 8h22m-15 0V8m8 18V16" fill="none" stroke="currentColor" stroke-width="2"/></svg>Полка</a><nav aria-label="Разделы"><a href="#stock">Запасы</a><a href="#history">Движения</a></nav><button class="top-action" id="export" type="button">Скачать CSV</button></div></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="title"><div><h1 id="title">Запасы на складе</h1><p>Смотрите остатки, фиксируйте приход и расход и пополняйте позиции вовремя.</p></div><svg class="shelf" viewBox="0 0 240 120" aria-hidden="true"><path d="M26 29h184M26 67h184M26 105h184M40 20v88m157-88v88" fill="none" stroke="#a1bbc4" stroke-width="3"/><path d="M50 35h43v26H50zm53 0h67v26h-67zm-53 38h78v26H50z" fill="#96c8bb"/><path d="M138 73h49v26h-49z" fill="#ffbd82"/><path d="M63 46h16m40 0h24M67 84h44m37 0h24" stroke="#192632" stroke-width="2"/></svg></section>
+<div class="metrics" aria-label="Сводка"><article><span>Позиций</span><strong id="total-products">0</strong></article><article><span>Единиц на складе</span><strong id="total-units">0</strong></article><article class="low-metric"><span>Требуют пополнения</span><strong id="total-low">0</strong></article></div>
+<section id="stock" class="panel" aria-labelledby="stock-title"><div class="panel-top"><div><h2 id="stock-title">Остатки</h2><p>Изменения сохраняются в этом браузере.</p></div><button id="add" class="primary" type="button">Добавить товар</button></div>
+<div class="filters"><label>Поиск <input id="search" type="search" placeholder="Название или артикул"></label><label class="toggle"><input id="low-only" type="checkbox"> Требуют пополнения</label></div>
+<div id="rows" class="rows"></div><p id="inventory-status" role="status"></p></section>
+<section id="history" class="panel" aria-labelledby="history-title"><div class="panel-top"><div><h2 id="history-title">Движения</h2><p>Приход и расход по всем позициям.</p></div></div><ol id="moves" class="moves"></ol></section>
+</main>
+<dialog id="editor" aria-labelledby="dialog-title"><form id="edit-form"><h2 id="dialog-title">Изменить остаток</h2><p id="editing-item"></p><div id="editor-fields"></div><p id="form-error" role="alert"></p><div class="dialog-actions"><button class="quiet" id="close" type="button">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
+</body></html>
